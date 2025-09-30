@@ -1,9 +1,6 @@
-import { useMemo } from "react";
 
-export default function Header({ cart, removeFromCart, increaseQuantity, decreaseQuantity, clearCart }) {
+export default function Header({ cart, removeFromCart, increaseQuantity, decreaseQuantity, clearCart, isEmpty, totalPrice }) {
 
-  const isEmpty = useMemo(() => cart.length === 0, [cart]);
-  const totalPrice = useMemo(() => cart.reduce((acc, item) => acc + (item.price * item.quantity), 0), [cart]);
 
   return (
       <header className="py-5 header">
